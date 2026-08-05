@@ -19,7 +19,8 @@ var (
 // The presence of Banner, Video, and/or Native objects
 // subordinate to the Imp object indicates the type of impression being offered.
 type Impression struct {
-	ID                    string          `json:"id"` // A unique identifier for this impression
+	ID                    string          `json:"id"`               // A unique identifier for this impression
+	Metric                []Metric        `json:"metric,omitempty"` // Array of Metric objects (OpenRTB 2.5 section 3.2.5)
 	Banner                *Banner         `json:"banner,omitempty"`
 	Video                 *Video          `json:"video,omitempty"`
 	Audio                 *Audio          `json:"audio,omitempty"`
@@ -35,6 +36,21 @@ type Impression struct {
 	Exp                   int             `json:"exp,omitempty"`               // Advisory as to the number of seconds that may elapse between the auction and the actual impression.
 	IFrameBusters         []string        `json:"iframebuster,omitempty"`      // Array of names for supportediframe busters.
 	Ext                   json.RawMessage `json:"ext,omitempty"`
+}
+
+// Metric describes an ad serving metric for the impression, as defined by
+// OpenRTB 2.5 section 3.2.5. The metric list was dropped from the 3.0 object
+// model; it is retained here because direct-campaign targeting keys off the
+// viewability metric supplied by upstream exchanges.
+//
+// Typical payload:
+//
+//	"metric": [{"type": "viewability", "value": 0.85, "vendor": "MOAT"}]
+type Metric struct {
+	Type   string          `json:"type"`             // Type of metric being presented, e.g. "viewability", "session_depth"
+	Value  float64         `json:"value"`            // Number representing the value of the metric; probabilities are in the range 0.0-1.0
+	Vendor string          `json:"vendor,omitempty"` // Source of the value, e.g. "MOAT". "EXCHANGE" is reserved for the exchange itself
+	Ext    json.RawMessage `json:"ext,omitempty"`
 }
 
 func (imp *Impression) assetCount() int {

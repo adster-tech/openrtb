@@ -6,7 +6,7 @@ import (
 	"reflect"
 	"testing"
 
-	. "github.com/bsm/openrtb/v3"
+	. "github.com/adster-tech/openrtb/v3"
 )
 
 func TestPMP(t *testing.T) {

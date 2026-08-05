@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	. "github.com/bsm/openrtb/v3"
+	. "github.com/adster-tech/openrtb/v3"
 )
 
 func TestNumberOrString(t *testing.T) {

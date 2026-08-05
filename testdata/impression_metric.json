@@ -1,0 +1,22 @@
+{
+  "id": "1",
+  "metric": [
+    {
+      "type": "viewability",
+      "value": 0.85,
+      "vendor": "MOAT"
+    },
+    {
+      "type": "session_depth",
+      "value": 3,
+      "vendor": "EXCHANGE",
+      "ext": {"window":"7d"}
+    }
+  ],
+  "banner": {
+    "h": 250,
+    "w": 300,
+    "pos": 0
+  },
+  "bidfloor": 0.03
+}
