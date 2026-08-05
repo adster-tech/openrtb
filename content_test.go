@@ -1,10 +1,8 @@
-package openrtb_test
+package openrtb
 
 import (
 	"reflect"
 	"testing"
-
-	. "github.com/adster-tech/openrtb/v3"
 )
 
 func TestContent(t *testing.T) {

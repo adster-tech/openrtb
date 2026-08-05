@@ -1,10 +1,8 @@
-package openrtb_test
+package openrtb
 
 import (
 	"errors"
 	"testing"
-
-	. "github.com/adster-tech/openrtb/v3"
 )
 
 func TestSeatBid_Validate(t *testing.T) {

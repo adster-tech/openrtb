@@ -1,10 +1,8 @@
-package openrtb_test
+package openrtb
 
 import (
 	"encoding/json"
 	"testing"
-
-	. "github.com/adster-tech/openrtb/v3"
 )
 
 func TestNumberOrString(t *testing.T) {

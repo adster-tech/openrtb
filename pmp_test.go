@@ -1,12 +1,10 @@
-package openrtb_test
+package openrtb
 
 import (
 	"bytes"
 	"encoding/json"
 	"reflect"
 	"testing"
-
-	. "github.com/adster-tech/openrtb/v3"
 )
 
 func TestPMP(t *testing.T) {

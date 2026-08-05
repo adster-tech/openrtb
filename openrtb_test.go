@@ -1,4 +1,4 @@
-package openrtb_test
+package openrtb
 
 import (
 	"encoding/json"

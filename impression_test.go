@@ -1,4 +1,4 @@
-package openrtb_test
+package openrtb
 
 import (
 	"encoding/json"
@@ -6,8 +6,6 @@ import (
 	"reflect"
 	"strings"
 	"testing"
-
-	. "github.com/adster-tech/openrtb/v3"
 )
 
 func TestImpression(t *testing.T) {

@@ -1,11 +1,9 @@
-package openrtb_test
+package openrtb
 
 import (
 	"errors"
 	"reflect"
 	"testing"
-
-	. "github.com/adster-tech/openrtb/v3"
 )
 
 func TestBidRequest(t *testing.T) {
