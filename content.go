@@ -8,6 +8,8 @@ import "encoding/json"
 // knowledge of the page where the content is running, as a result of the syndication method. For
 // example might be a video impression embedded in an iframe on an unknown web property or device.
 type Content struct {
+	CategoryTaxonomy *InventoryTaxonomy `json:"cattax,omitempty"` // Applies only to categories on this object.
+
 	ID                 string            `json:"id,omitempty"`                 // ID uniquely identifying the content.
 	Episode            int               `json:"episode,omitempty"`            // Episode number (typically applies to video content).
 	Title              string            `json:"title,omitempty"`              // Content title.
