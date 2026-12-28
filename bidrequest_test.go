@@ -1,6 +1,7 @@
 package openrtb
 
 import (
+	"encoding/json"
 	"errors"
 	"reflect"
 	"testing"
@@ -82,5 +83,36 @@ func TestBidRequest_Validate(t *testing.T) {
 	subject = &BidRequest{ID: "A", Impressions: []Impression{{ID: "1"}}, Site: &Site{}, App: &App{}}
 	if exp, got := ErrInvalidReqMultiInv, subject.Validate(); !errors.Is(exp, got) {
 		t.Fatalf("expected %v, got %v", exp, got)
+	}
+}
+
+func TestBidRequest_CategoryTaxonomy(t *testing.T) {
+	cases := []struct {
+		name string
+		body string
+		want CategoryTaxonomy
+	}{
+		{"absent", `{"id":"1","imp":[{"id":"1"}],"bcat":["IAB8"]}`, 0},
+		{"iab 1.0", `{"id":"1","imp":[{"id":"1"}],"bcat":["IAB8"],"cattax":1}`, CategoryTaxonomyIABContent1},
+		{"google", `{"id":"1","imp":[{"id":"1"}],"bcat":["10045"],"cattax":500}`, CategoryTaxonomyGoogle},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			var req BidRequest
+			if err := json.Unmarshal([]byte(tc.body), &req); err != nil {
+				t.Fatalf("unmarshal: %v", err)
+			}
+			if req.CategoryTaxonomy != tc.want {
+				t.Fatalf("cattax = %d, want %d", req.CategoryTaxonomy, tc.want)
+			}
+			out, err := json.Marshal(&req)
+			if err != nil {
+				t.Fatalf("marshal: %v", err)
+			}
+			var back BidRequest
+			if err := json.Unmarshal(out, &back); err != nil || back.CategoryTaxonomy != tc.want {
+				t.Fatalf("round trip cattax = %d (err %v), want %d", back.CategoryTaxonomy, err, tc.want)
+			}
+		})
 	}
 }
