@@ -4,6 +4,8 @@ import "encoding/json"
 
 // Inventory contains inventory specific attributes
 type Inventory struct {
+	CategoryTaxonomy *InventoryTaxonomy `json:"cattax,omitempty"` // Applies only to categories on this object.
+
 	ID                string            `json:"id,omitempty"` // ID on the exchange
 	Name              string            `json:"name,omitempty"`
 	Domain            string            `json:"domain,omitempty"`
