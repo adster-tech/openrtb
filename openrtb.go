@@ -891,6 +891,9 @@ const (
 	CategoryTaxonomyIABAudience11 CategoryTaxonomy = 4 // 4	IAB Audience Taxonomy 1.1.
 	CategoryTaxonomyIABContent21  CategoryTaxonomy = 5 // 5	IAB Content Category Taxonomy 2.1.
 	CategoryTaxonomyIABContent22  CategoryTaxonomy = 6 // 6	IAB Content Category Taxonomy 2.2
+
+	// Exchange-specific values (500+).
+	CategoryTaxonomyGoogle CategoryTaxonomy = 500 // 500	Google Ad Category Taxonomy (Authorized Buyers GOOGLE_CATEGORIES).
 )
 
 // VideoPlcmt represents the the various types of video placements in accordance with updated IAB Digital Video Guidelines.
